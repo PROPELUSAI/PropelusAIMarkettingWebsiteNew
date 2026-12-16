@@ -686,8 +686,8 @@ input, textarea, select {
   min-height: 297mm;
 }
 .aashram-poster-qr {
-  width: 115mm;
-  height: 115mm;
+  width: 85mm;
+  height: 85mm;
 }
 @media print {
   @page {

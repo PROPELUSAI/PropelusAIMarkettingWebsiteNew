@@ -445,21 +445,21 @@ export async function buildWorkbook(date?: string): Promise<Buffer> {
 /* ── Daily email report ── */
 
 const TEAM_SWATCH: Record<string, string> = {
-  red: '#d64545',
-  orange: '#e8833a',
-  yellow: '#e2b93b',
-  green: '#3f9a5c',
-  'sky-blue': '#5bb3e6',
-  'navy-blue': '#24346b',
-  purple: '#7a4fc4',
-  pink: '#e06c9f',
+  red: '#c62828',
+  orange: '#f28c28',
+  yellow: '#f6c33b',
+  green: '#2e7d4f',
+  'sky-blue': '#6ec1ea',
+  'navy-blue': '#1f2f6b',
+  purple: '#6b3fa0',
+  pink: '#ec6fa8',
 };
 
 function esc(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function reportHtml(stats: Awaited<ReturnType<typeof getStats>>, label: string, dashboardUrl: string) {
+function reportHtml(stats: Awaited<ReturnType<typeof getStats>>, label: string, dashboardUrl: string, site: string) {
   const cell = 'padding:10px 12px;border-bottom:1px solid #ece7dc;font-size:14px;color:#2b2540;';
   const head = 'padding:10px 12px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#7a6f57;text-align:left;border-bottom:1px solid #d9cfb8;';
   const teamCards = stats.teams
@@ -478,17 +478,19 @@ function reportHtml(stats: Awaited<ReturnType<typeof getStats>>, label: string, 
         .join('')}<td style="${cell}text-align:center;font-weight:600;">${s.total}</td></tr>`
     )
     .join('');
-  return `<!DOCTYPE html><html><body style="margin:0;background:#f7f3ea;font-family:Georgia,'Times New Roman',serif;">
+  return `<!DOCTYPE html><html><body style="margin:0;background:#faf7f0;font-family:Georgia,'Times New Roman',serif;">
   <div style="max-width:640px;margin:0 auto;padding:32px 16px;">
     <div style="text-align:center;margin-bottom:24px;">
-      <div style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b08d3c;">${esc(label)}</div>
-      <h1 style="margin:8px 0 4px;font-size:28px;font-weight:normal;color:#1e1b5e;">Aashram Attendance</h1>
+      <img src="${site}/aashram/guruji.jpg" width="84" height="84" alt="" style="display:block;margin:0 auto 12px;border-radius:50%;border:2px solid #c9a458;">
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:0.18em;color:#3e2a9e;">OM SIDDHESHWAR BRAHMRISHI AASHRAM</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#b8893a;margin-top:10px;">${esc(label)}</div>
+      <h1 style="margin:8px 0 4px;font-size:30px;font-weight:normal;color:#241a5c;">Attendance Report</h1>
       <div style="font-size:15px;color:#7a6f57;">${esc(stats.displayDate)}</div>
     </div>
     <table role="presentation" width="100%" style="border-collapse:collapse;margin-bottom:8px;font-family:Arial,Helvetica,sans-serif;"><tr>
-      <td style="padding:6px;width:33%;"><div style="background:#1e1b5e;border-radius:12px;padding:16px;color:#ffffff;"><div style="font-size:12px;opacity:0.75;">Registered</div><div style="font-size:26px;font-weight:600;">${stats.totalRegistered}</div></div></td>
-      <td style="padding:6px;width:33%;"><div style="background:#1e1b5e;border-radius:12px;padding:16px;color:#ffffff;"><div style="font-size:12px;opacity:0.75;">Attendance today</div><div style="font-size:26px;font-weight:600;">${stats.totalToday}</div></div></td>
-      <td style="padding:6px;width:33%;"><div style="background:#b08d3c;border-radius:12px;padding:16px;color:#ffffff;"><div style="font-size:12px;opacity:0.85;">Top team today</div><div style="font-size:20px;font-weight:600;">${esc(stats.topTeamToday ?? 'None yet')}</div></div></td>
+      <td style="padding:6px;width:33%;"><div style="background:#241a5c;border-radius:12px;padding:16px;color:#ffffff;"><div style="font-size:12px;opacity:0.75;">Registered</div><div style="font-size:26px;font-weight:600;">${stats.totalRegistered}</div></div></td>
+      <td style="padding:6px;width:33%;"><div style="background:#241a5c;border-radius:12px;padding:16px;color:#ffffff;"><div style="font-size:12px;opacity:0.75;">Attendance today</div><div style="font-size:26px;font-weight:600;">${stats.totalToday}</div></div></td>
+      <td style="padding:6px;width:33%;"><div style="background:#3e2a9e;border-radius:12px;padding:16px;color:#ffffff;"><div style="font-size:12px;opacity:0.85;">Top team today</div><div style="font-size:20px;font-weight:600;">${esc(stats.topTeamToday ?? 'None yet')}</div></div></td>
     </tr></table>
     <table role="presentation" width="100%" style="border-collapse:collapse;margin-bottom:20px;font-family:Arial,Helvetica,sans-serif;"><tr>${teamCards}</tr></table>
     <div style="background:#ffffff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">
@@ -499,7 +501,7 @@ function reportHtml(stats: Awaited<ReturnType<typeof getStats>>, label: string, 
     </div>
     <p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2b2540;margin:20px 4px 6px;">Overall leader so far in this round: <strong>${esc(stats.overallLeader ?? 'None yet')}</strong></p>
     <p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#7a6f57;margin:6px 4px;">The full list of every entry is attached as an Excel file.</p>
-    <div style="text-align:center;margin:28px 0;"><a href="${dashboardUrl}" style="display:inline-block;background:#635bff;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:14px;">Open live dashboard</a></div>
+    <div style="text-align:center;margin:28px 0;"><a href="${dashboardUrl}" style="display:inline-block;background:#3e2a9e;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:14px;">Open live dashboard</a></div>
     <div style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9a8f77;">Powered by PropelusAI</div>
   </div></body></html>`;
 }
@@ -521,7 +523,7 @@ export async function sendReport(date: string, label: string) {
   const ok = await sendAashramReportEmail({
     to: emails,
     subject,
-    html: reportHtml(stats, label, dashboardUrl),
+    html: reportHtml(stats, label, dashboardUrl, site),
     text,
     attachment: {
       filename: `aashram-attendance-${date}.xlsx`,
