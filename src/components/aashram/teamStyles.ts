@@ -1,25 +1,17 @@
 /* Full class strings so Tailwind keeps them in the build. */
 export const TEAM_CARD: Record<string, string> = {
-  red: 'bg-team-red text-white',
-  orange: 'bg-team-orange text-white',
-  yellow: 'bg-team-yellow text-aashram-ink',
-  green: 'bg-team-green text-white',
-  'sky-blue': 'bg-team-sky-blue text-white',
-  'navy-blue': 'bg-team-navy-blue text-white',
-  purple: 'bg-team-purple text-white',
-  pink: 'bg-team-pink text-white',
+  red: 'bg-team-red text-team-red-ink',
+  orange: 'bg-team-orange text-team-orange-ink',
+  yellow: 'bg-team-yellow text-team-yellow-ink',
+  green: 'bg-team-green text-team-green-ink',
+  'sky-blue': 'bg-team-sky-blue text-team-sky-blue-ink',
+  'navy-blue': 'bg-team-navy-blue text-team-navy-blue-ink',
+  purple: 'bg-team-purple text-team-purple-ink',
+  pink: 'bg-team-pink text-team-pink-ink',
 };
 
-export const TEAM_SOFT: Record<string, string> = {
-  red: 'bg-team-red-soft text-team-red',
-  orange: 'bg-team-orange-soft text-team-orange',
-  yellow: 'bg-team-yellow-soft text-aashram-ink',
-  green: 'bg-team-green-soft text-team-green',
-  'sky-blue': 'bg-team-sky-blue-soft text-team-sky-blue',
-  'navy-blue': 'bg-team-navy-blue-soft text-team-navy-blue',
-  purple: 'bg-team-purple-soft text-team-purple',
-  pink: 'bg-team-pink-soft text-team-pink',
-};
+/* Pills use the same colour pairs. */
+export const TEAM_SOFT: Record<string, string> = TEAM_CARD;
 
 export const TEAM_DOT: Record<string, string> = {
   red: 'bg-team-red',
@@ -32,4 +24,14 @@ export const TEAM_DOT: Record<string, string> = {
   pink: 'bg-team-pink',
 };
 
-export const TEAM_BAR: Record<string, string> = TEAM_DOT;
+/* Divider colour that suits each team's text colour. */
+export const TEAM_RULE: Record<string, string> = {
+  red: 'border-white/35',
+  orange: 'border-black/20',
+  yellow: 'border-black/20',
+  green: 'border-white/35',
+  'sky-blue': 'border-black/20',
+  'navy-blue': 'border-white/35',
+  purple: 'border-white/35',
+  pink: 'border-black/20',
+};

@@ -169,3 +169,16 @@ export function sessionStatusAt(
   if (now < start + session.durationMinutes) return 'live';
   return 'done';
 }
+
+export function formatSessionRange(session: SessionInfo): string {
+  const [h, m] = session.start.split(':').map(Number);
+  const end = h * 60 + m + session.durationMinutes;
+  const fmt = (mins: number) => {
+    const hh = Math.floor(mins / 60) % 24;
+    const mm = mins % 60;
+    const suffix = hh >= 12 ? 'PM' : 'AM';
+    const h12 = hh % 12 === 0 ? 12 : hh % 12;
+    return `${h12}:${String(mm).padStart(2, '0')} ${suffix}`;
+  };
+  return `${fmt(h * 60 + m)} to ${fmt(end)}`;
+}
