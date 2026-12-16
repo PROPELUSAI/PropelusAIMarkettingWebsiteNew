@@ -8,7 +8,7 @@ import AIChatbot from '@/components/AIChatbot';
 
 export default function MarketingShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith('/@propelusaiadminpanel279') || pathname?.startsWith('/%40propelusaiadminpanel279') || pathname?.startsWith('/propelusaiadmin279');
+  const isAdmin = pathname?.startsWith('/@propelusaiadminpanel279') || pathname?.startsWith('/%40propelusaiadminpanel279') || pathname?.startsWith('/propelusaiadmin279') || pathname?.startsWith('/aashram');
 
   if (isAdmin) {
     return <>{children}</>;

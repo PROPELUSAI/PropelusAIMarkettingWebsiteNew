@@ -287,3 +287,61 @@ export const emailService = {
   sendCampaignEmail,
   sendChatNotification,
 };
+
+/* ── Aashram daily report (SendGrid, with Resend as fallback) ── */
+
+export async function sendAashramReportEmail(options: {
+  to: string[];
+  subject: string;
+  html: string;
+  text: string;
+  attachment: { filename: string; content: string; type: string };
+}): Promise<boolean> {
+  if (SENDGRID_API_KEY) {
+    try {
+      await sgMail.send({
+        from: EMAIL_FROM,
+        to: options.to,
+        subject: options.subject,
+        html: options.html,
+        text: options.text,
+        attachments: [
+          {
+            content: options.attachment.content,
+            filename: options.attachment.filename,
+            type: options.attachment.type,
+            disposition: 'attachment',
+          },
+        ],
+      });
+      return true;
+    } catch (err: unknown) {
+      console.error('Aashram report via SendGrid failed:', err instanceof Error ? err.message : err);
+    }
+  }
+
+  const resendKey = process.env.RESEND_API_KEY;
+  if (resendKey) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: EMAIL_FROM,
+          to: options.to,
+          subject: options.subject,
+          html: options.html,
+          text: options.text,
+          attachments: [{ filename: options.attachment.filename, content: options.attachment.content }],
+        }),
+      });
+      if (res.ok) return true;
+      console.error('Aashram report via Resend failed:', res.status, await res.text());
+    } catch (err: unknown) {
+      console.error('Aashram report via Resend failed:', err instanceof Error ? err.message : err);
+    }
+  }
+
+  if (!SENDGRID_API_KEY && !resendKey) console.warn('Aashram report not sent - no email provider configured');
+  return false;
+}

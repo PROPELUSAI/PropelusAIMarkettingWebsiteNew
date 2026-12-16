@@ -87,6 +87,36 @@ const config: Config = {
             light: '#eff6ff',
           },
         },
+        aashram: {
+          ivory: '#fbf8f1',
+          cream: '#f4eee1',
+          sand: '#e9e0cc',
+          line: '#e4dac4',
+          gold: '#b08d3c',
+          'gold-soft': '#d8c08a',
+          'gold-light': '#f6efdc',
+          ink: '#1e1b5e',
+          'ink-soft': '#4b4470',
+          muted: '#7a6f57',
+        },
+        team: {
+          red: '#c83f3f',
+          'red-soft': '#fbe9e7',
+          orange: '#e07a2e',
+          'orange-soft': '#fdf0e4',
+          yellow: '#d9a520',
+          'yellow-soft': '#fcf5dd',
+          green: '#2f8a52',
+          'green-soft': '#e6f4eb',
+          'sky-blue': '#3d9fd9',
+          'sky-blue-soft': '#e6f3fb',
+          'navy-blue': '#22316a',
+          'navy-blue-soft': '#e5e8f3',
+          purple: '#7446c2',
+          'purple-soft': '#f0e9fa',
+          pink: '#d9578f',
+          'pink-soft': '#fcebf2',
+        },
         border: {
           light: '#e8e8ed',
           dark: 'rgba(255, 255, 255, 0.08)',
@@ -100,6 +130,7 @@ const config: Config = {
         sans: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-dm-mono)', 'monospace'],
+        serif: ['var(--font-aashram-serif)', 'Georgia', 'serif'],
       },
       fontSize: {
         'display-lg': ['3.5rem', { lineHeight: '1.1', fontWeight: '700' }],
@@ -112,6 +143,8 @@ const config: Config = {
         'body-md': ['1rem', { lineHeight: '1.6', fontWeight: '400' }],
         'body-sm': ['0.875rem', { lineHeight: '1.5', fontWeight: '400' }],
         'caption': ['0.75rem', { lineHeight: '1.5', fontWeight: '400' }],
+        'eyebrow': ['0.6875rem', { lineHeight: '1.4', letterSpacing: '0.22em', fontWeight: '500' }],
+        'team-xl': ['2.75rem', { lineHeight: '1.05', fontWeight: '500' }],
       },
 
       /* ============================================
@@ -135,6 +168,8 @@ const config: Config = {
         'shadow-lg': '0 8px 32px rgba(0, 0, 0, 0.08)',
         'shadow-xl': '0 16px 48px rgba(0, 0, 0, 0.12)',
         'shadow-glow': '0 4px 20px rgba(99, 91, 255, 0.35)',
+        'shadow-soft': '0 10px 40px rgba(30, 27, 94, 0.08)',
+        'shadow-gold': '0 8px 28px rgba(176, 141, 60, 0.22)',
       },
 
       /* ============================================

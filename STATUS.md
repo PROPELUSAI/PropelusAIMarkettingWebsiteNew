@@ -421,3 +421,12 @@ Notes: Blog listing page (blogs/page.tsx) still falls back to seedBlogPosts for 
 ## Phase 15 - Final Polish
 Status: Not Started
 Notes:
+## Aashram Retreat Registration and Attendance
+Status: Complete
+Public pages (no marketing shell, noindex):
+- /aashram/register, /aashram/check-in/[session] (7 sessions), /aashram/my-team, /aashram/posters (9 printable A4 QR posters)
+Admin: Aashram tab at /propelusaiadmin279#/aashram (live stats per day, team and session, registrations, Excel export, report emails, test data reset until 17 Dec)
+Backend: src/lib/aashram.ts (config), src/lib/aashramService.ts, src/app/api/v1/aashram/*, src/app/api/v1/admin/aashram/*
+Models: AashramParticipant, AashramAttendance, AashramMeta (collections aashram_participants, aashram_attendance, aashram_meta)
+Reports: src/instrumentation.ts starts a scheduler that emails the report on 19 to 24 Dec at 18:30 and 19:30 IST with an Excel attachment (SendGrid, falls back to Resend)
+Dependencies added: exceljs, qrcode

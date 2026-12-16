@@ -24,6 +24,7 @@ import NewsletterCompose from './NewsletterCompose';
 import ChatList from './ChatList';
 import ChatDetail from './ChatDetail';
 import AdminAnalytics from './AdminAnalytics';
+import AashramAdmin from './AashramAdmin';
 
 export default function AdminApp() {
   const dispatch = useAppDispatch();
@@ -70,6 +71,7 @@ export default function AdminApp() {
           <Route path="chats" element={<ChatList />} />
           <Route path="chats/:id" element={<ChatDetail />} />
           <Route path="analytics" element={<AdminAnalytics />} />
+          <Route path="aashram" element={<AashramAdmin />} />
         </Route>
       </Routes>
     </HashRouter>
