@@ -6,6 +6,7 @@ import { TEAM_CARD, TEAM_RULE } from './teamStyles';
 
 export const AASHRAM_NAME = 'OM SIDDHESHWAR BRAHMRISHI AASHRAM';
 export const SOUL_URL = 'https://app.propelusaisoul.com';
+export const PROPELUS_URL = 'https://www.propelusai.com';
 
 export function LotusIcon({ className = '', withBase = true }: { className?: string; withBase?: boolean }) {
   return (
@@ -62,7 +63,7 @@ export function AashramShell({ children, gap = 'md' }: { children: ReactNode; ga
         {children}
         <p className="mt-auto pt-4 text-center text-aa-caption text-aashram-faint tracking-wide">
           Powered by{' '}
-          <Link href="/" className="font-bold text-aashram-primary">PropelusAI</Link>
+          <a href={PROPELUS_URL} target="_blank" rel="noopener" className="font-bold text-aashram-primary hover:text-aashram-ink">PropelusAI</a>
         </p>
       </main>
     </div>
@@ -198,13 +199,18 @@ export function SoulCard() {
   return (
     <div className="bg-aashram-night border border-aashram-gold-soft/45 rounded-radius-2xl px-4 py-4 flex flex-col gap-2.5 shadow-aa-night animate-slide-up">
       <div className="flex items-center justify-between gap-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/aashram/soul-logo.png" alt="Soul by PropelusAI" className="w-32 h-9 object-contain object-left" />
+        <a href={SOUL_URL} target="_blank" rel="noopener" aria-label="Soul by PropelusAI">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/aashram/soul-logo.png" alt="Soul by PropelusAI" className="w-32 h-9 object-contain object-left" />
+        </a>
         <a href={SOUL_URL} target="_blank" rel="noopener" className="h-11 px-5 rounded-radius-full bg-aashram-gold-soft text-aashram-ink flex items-center text-aa-small font-bold">
           Try Soul
         </a>
       </div>
-      <p className="m-0 text-aa-small text-aashram-lilac-text">Social media, by voice. Say what you want and Soul gets it done.</p>
+      <p className="m-0 text-aa-small text-aashram-lilac-text">
+        Social media, by voice. Say what you want and{' '}
+        <a href={SOUL_URL} target="_blank" rel="noopener" className="font-semibold text-aashram-gold-soft underline underline-offset-2">Soul</a> gets it done.
+      </p>
     </div>
   );
 }

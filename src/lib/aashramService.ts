@@ -502,7 +502,7 @@ function reportHtml(stats: Awaited<ReturnType<typeof getStats>>, label: string, 
     <p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2b2540;margin:20px 4px 6px;">Overall leader so far in this round: <strong>${esc(stats.overallLeader ?? 'None yet')}</strong></p>
     <p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#7a6f57;margin:6px 4px;">The full list of every entry is attached as an Excel file.</p>
     <div style="text-align:center;margin:28px 0;"><a href="${dashboardUrl}" style="display:inline-block;background:#3e2a9e;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:14px;">Open live dashboard</a></div>
-    <div style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9a8f77;">Powered by PropelusAI</div>
+    <div style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9a8f77;">Powered by <a href="https://www.propelusai.com" style="color:#3e2a9e;font-weight:bold;text-decoration:none;">PropelusAI</a></div>
   </div></body></html>`;
 }
 
