@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { AASHRAM_SESSIONS } from '@/lib/aashram';
-import { AASHRAM_NAME, GurujiPhoto, LotusIcon } from './AashramUI';
+import { AASHRAM_NAME, GurujiPhoto, LotusIcon, PROPELUS_URL } from './AashramUI';
 
 interface Poster {
   key: string;
@@ -41,7 +41,7 @@ export default function PostersClient() {
       <div className="max-w-container mx-auto px-5 mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
         <div>
           <h1 className="m-0 font-serif text-heading-1 text-aashram-ink">Aashram QR Posters</h1>
-          <p className="m-0 text-body-sm text-aashram-muted">9 A4 posters. Print them once and use them every day.</p>
+          <p className="m-0 text-body-sm text-aashram-muted">9 A4 posters. Use Print or Save as PDF for all posters, or download any single QR code below its poster.</p>
         </div>
         <button type="button" onClick={() => window.print()} className="h-12 px-6 rounded-radius-full bg-aashram-primary text-white text-body-md font-medium shadow-aa-cta">
           Print or Save as PDF
@@ -50,7 +50,8 @@ export default function PostersClient() {
 
       <div className="flex flex-col items-center gap-8 print:gap-0">
         {POSTERS.map((p) => (
-          <section key={p.key} className="aashram-poster relative bg-aashram-ivory shadow-shadow-lg print:shadow-none flex flex-col items-center text-center box-border px-16 pt-20 pb-16 font-sans text-aashram-text">
+          <div key={p.key} className="flex flex-col items-center gap-3">
+          <section className="aashram-poster relative bg-aashram-ivory shadow-shadow-lg print:shadow-none flex flex-col items-center text-center box-border px-16 pt-20 pb-16 font-sans text-aashram-text">
             <div aria-hidden="true" className="absolute inset-7 border-2 border-aashram-gold rounded-radius-2xl" />
             <div aria-hidden="true" className="absolute inset-9 border border-aashram-gold-line rounded-radius-xl" />
             <GurujiPhoto size="lg" />
@@ -72,9 +73,19 @@ export default function PostersClient() {
             <div className="mt-auto flex items-center gap-4 bg-aashram-ink border-2 border-aashram-gold rounded-radius-full px-8 py-3 shadow-aa-session">
               <span className="text-aa-small font-bold tracking-aa-wide text-aashram-gold-soft">POWERED BY</span>
               <span className="w-px h-8 bg-aashram-gold-soft/55" />
-              <span className="text-heading-1 font-bold text-white">PropelusAI</span>
+              <a href={PROPELUS_URL} target="_blank" rel="noopener" className="text-heading-1 font-bold text-white">PropelusAI</a>
             </div>
           </section>
+          {codes[p.key] && (
+            <a
+              href={codes[p.key]}
+              download={`aashram-qr-${p.key}.png`}
+              className="print:hidden h-11 px-5 rounded-radius-full border-2 border-aashram-primary bg-surface-card text-aashram-primary text-body-sm font-semibold flex items-center"
+            >
+              Download QR code only ({p.title})
+            </a>
+          )}
+          </div>
         ))}
       </div>
     </div>
