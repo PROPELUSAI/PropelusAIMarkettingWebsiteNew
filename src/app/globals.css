@@ -679,3 +679,25 @@ input, textarea, select {
 .blog-content .prose a { color: var(--brand); text-decoration: underline; }
 .blog-content .prose a:hover { color: var(--brand-dark); }
 .blog-content .prose img { border-radius: var(--radius-sm); max-width: 100%; height: auto; margin: 1.5rem 0; }
+
+/* ── Aashram printable posters (A4) ── */
+.aashram-poster {
+  width: 210mm;
+  min-height: 297mm;
+}
+.aashram-poster-qr {
+  width: 115mm;
+  height: 115mm;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .aashram-poster {
+    height: 297mm;
+    break-after: page;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

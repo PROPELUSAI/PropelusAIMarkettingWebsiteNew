@@ -4,6 +4,10 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   trailingSlash: false,
+  experimental: {
+    instrumentationHook: true,
+    serverComponentsExternalPackages: ['exceljs'],
+  },
   images: {
     remotePatterns: [
       {

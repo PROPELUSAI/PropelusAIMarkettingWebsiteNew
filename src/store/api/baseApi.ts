@@ -46,6 +46,7 @@ export const baseApi = createApi({
     'Analytics',
     'Dashboard',
     'AdminUser',
+    'Aashram',
   ],
   endpoints: () => ({}),
 });
